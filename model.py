@@ -64,7 +64,7 @@ class CausalSelfAttention(nn.Module):
         weights = F.softmax(scores, dim=-1)
         weights = self.attn_dropout(weights)
         out = weights @ v
-        
+
         # END_YOUR_CODE: 2a
         out = out.transpose(1, 2).reshape(batch_size, length, embedding_size)
         return self.resid_dropout(self.c_proj(out))
@@ -96,7 +96,11 @@ class Block(nn.Module):
         # Inputs: x, self.attn, self.mlp, self.ln_1, self.ln_2.
         # Perform Add & Norm after attention, then after FeedForward.
         # Output: return updated embeddings (same shape as x).
-        raise NotImplementedError("TODO 2b: Transformer block")
+        
+        x = self.ln_1(x + self.attn(x))
+        x = self.ln_2(x + self.mlp(x))
+
+        return x
         # END_YOUR_CODE: 2b
 
 
