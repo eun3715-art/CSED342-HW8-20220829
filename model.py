@@ -96,7 +96,7 @@ class Block(nn.Module):
         # Inputs: x, self.attn, self.mlp, self.ln_1, self.ln_2.
         # Perform Add & Norm after attention, then after FeedForward.
         # Output: return updated embeddings (same shape as x).
-        
+
         x = self.ln_1(x + self.attn(x))
         x = self.ln_2(x + self.mlp(x))
 
@@ -141,7 +141,16 @@ class GPT(nn.Module):
         # Combine the embeddings, apply dropout, pass through the blocks,
         # and obtain the raw vocabulary scores using the final linear layer.
         # Output: return logits (B, T, V); do not apply softmax here.
-        raise NotImplementedError("TODO 2c: GPT forward")
+
+        x = self.drop(token_embeddings + position_embeddings)
+        
+        for block in self.blocks:
+            x = block(x)
+
+        logits = self.lm_head(x)
+
+        return logits
+    
         # END_YOUR_CODE: 2c
 
     def num_parameters(self):
