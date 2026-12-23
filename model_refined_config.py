@@ -11,4 +11,4 @@ class GPTConfig:
     n_embd: int = 256
     dropout: float = 0.0
     norm: str = "pre"     # "post" (Problem 2) or "pre"
-    pos: str = "learned"   # "learned" (Problem 2) or "sinusoidal"
+    pos: str = "sinusoidal"   # "learned" (Problem 2) or "sinusoidal"
