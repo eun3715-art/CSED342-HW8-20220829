@@ -143,8 +143,12 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] |
-| Your experiment | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.2014 | 4,902,400 |
+| Exp 1: dropout 0 | 7.5180 | 4,902,400 |
+| Exp 2: + Pre-LN | 6.1280 | 4,902,912 |
+| Exp 3: + learning rate 1e-3 | 5.2884 | 4,902,912 |
+| Exp 4: + sinusoidal positional encoding | 34.1872 | 4,870,144 |
+| Exp 4b: + token embedding scaling (final) | 5.1988 | 4,870,144 |
 
 Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
 
