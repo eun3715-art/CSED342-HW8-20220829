@@ -142,6 +142,8 @@ class GPT(nn.Module):
             position_embeddings = self.wpe(positions)
         else:
             position_embeddings = self.pe[positions]
+            # scale token embeddings by sqrt(d_model) as in the original Transformer
+            token_embeddings = token_embeddings * math.sqrt(self.config.n_embd)
         x = self.drop(token_embeddings + position_embeddings)
         for block in self.blocks:
             x = block(x)
